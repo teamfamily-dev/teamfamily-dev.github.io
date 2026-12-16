@@ -113,10 +113,10 @@
 
     @keyframes bellSwing {
       0%, 100% { transform: rotate(0deg) scale(1); }
-      20% { transform: rotate(18deg) scale(1.12); }
-      40% { transform: rotate(-16deg) scale(1.12); }
-      60% { transform: rotate(12deg) scale(1.06); }
-      80% { transform: rotate(-10deg) scale(1.06); }
+      20% { transform: rotate(20deg) scale(1.12); }
+      40% { transform: rotate(-18deg) scale(1.12); }
+      60% { transform: rotate(14deg) scale(1.06); }
+      80% { transform: rotate(-12deg) scale(1.06); }
     }
 
     .ring-bell-badge {
@@ -130,7 +130,7 @@
       border: 1px solid #f59e0b;
       color: #92400e;
       font-size: 17px;
-      animation: bellSwing 0.55s ease-in-out infinite;
+      animation: bellSwing 0.5s ease-in-out infinite;
     }
 
     .ring-bell-badge.show {
@@ -158,6 +158,7 @@
     }
 
     .btn:disabled {
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
@@ -174,7 +175,7 @@
       background: var(--locked-bg);
       color: var(--locked-text);
       border-color: #cbd5e1;
-      opacity: 0.92;
+      opacity: 0.95;
     }
 
     .btn-outline {
@@ -277,29 +278,38 @@
     }
 
     .coming-up-val {
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 800;
       color: var(--text);
       font-family: 'Inter', sans-serif;
-      line-height: 1.3;
+      line-height: 1.25;
       margin-top: 6px;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
     }
 
     .status-frame-box {
-      border: 1px solid #cbd5e1;
+      border: 1.5px solid #cbd5e1;
       background: var(--surface-soft);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 24px 20px;
       margin-bottom: 16px;
       text-align: center;
     }
 
+    .status-frame-box.prayer-frame {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
     .status-frame-title {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
+    }
+
+    .status-frame-box.prayer-frame .status-frame-title {
+      color: #92400e;
     }
 
     .status-frame-sub {
@@ -450,23 +460,23 @@
     .msg-ok { background: var(--primary-soft); border: 1px solid #99f6e4; color: var(--primary); font-weight: 600; }
 
     .ticket-card-shell {
-      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 18px;
-      background: var(--surface-soft);
+      background: transparent;
     }
 
     .ticket-box {
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 22px;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 24px;
       background: #ffffff;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
     }
 
     .ticket-box.exporting {
       border: none;
-      border-radius: 14px;
-      padding: 24px;
+      box-shadow: none;
+      border-radius: 0;
+      padding: 28px;
       background: #ffffff;
     }
 
@@ -475,33 +485,38 @@
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .ticket-brand-mini {
       font-size: 13px;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
       margin-bottom: 4px;
     }
 
     .ticket-serial-big {
-      font-size: 40px;
+      font-size: 44px;
       font-weight: 800;
       color: var(--text);
       font-family: 'Inter', sans-serif;
       line-height: 1;
+      letter-spacing: -0.02em;
     }
 
     .ticket-pin-box {
       text-align: right;
       background: var(--surface-soft);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 9px;
-      font-size: 15px;
-      font-weight: 700;
+      border: 1px solid #e2e8f0;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
     }
 
     .nb-tag {
@@ -511,23 +526,29 @@
       border: 1px solid #fecaca;
       font-size: 12px;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .ticket-rows {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      font-size: 14px;
+      gap: 14px 16px;
+      font-size: 15px;
     }
 
     .ticket-rows span {
       display: block;
       font-size: 12px;
+      font-weight: 500;
       color: var(--muted);
       margin-bottom: 2px;
+    }
+
+    .ticket-rows strong {
+      font-weight: 700;
+      color: var(--text);
     }
 
     .badge {
@@ -624,6 +645,40 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+    }
+
+    .admin-toggle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 560px) {
+      .admin-toggle-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .admin-toggle-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .admin-toggle-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
     }
 
     .footer {
@@ -726,12 +781,12 @@
         <div class="status-frame-sub" data-i18n="serverUpdatingSub">ওয়েবসাইট আপডেট করা হচ্ছে, আমরা শীঘ্রই ফিরে আসছি।</div>
       </div>
 
-      <div id="prayerBreakCard" class="status-frame-box hidden">
-        <div class="status-frame-title" data-i18n="prayerBreakTitle">Praying break, please wait</div>
-        <div class="status-frame-sub" data-i18n="prayerBreakSub">নামাজের বিরতি চলছে, অনুগ্রহ করে অপেক্ষা করুন।</div>
-      </div>
-
       <div id="publicNormalView">
+        <div id="prayerBreakCard" class="status-frame-box prayer-frame hidden">
+          <div class="status-frame-title" data-i18n="prayerBreakTitle">Praying break, please wait</div>
+          <div class="status-frame-sub" data-i18n="prayerBreakSub">নামাজের বিরতি চলছে, অনুগ্রহ করে অপেক্ষা করুন।</div>
+        </div>
+
         <div class="live-strip">
           <div class="live-box">
             <div class="live-lbl" data-i18n="runningSerialLbl">বর্তমান চলমান সিরিয়াল</div>
@@ -772,7 +827,7 @@
                   <div class="ticket-serial-big" id="tkSerial">#--</div>
                 </div>
                 <div class="ticket-pin-box">
-                  <div style="font-size:11px;color:#475569;" data-i18n="pinLbl">পিন কোড</div>
+                  <div style="font-size:11px;font-weight:600;color:#64748b;" data-i18n="pinLbl">পিন কোড</div>
                   <div id="tkPin">----</div>
                 </div>
               </div>
@@ -875,7 +930,8 @@
         </div>
 
         <div class="row-btns" style="margin-bottom:16px;">
-          <button class="btn btn-primary" id="docCompleteBtn" type="button" style="flex:1 1 170px;" data-i18n="doneBtn">সম্পন্ন করুন (Complete)</button>
+          <button class="btn btn-primary" id="docNextPatientBtn" type="button" style="flex:1 1 150px;" data-i18n="docNextBtn">পরবর্তী রোগী (Next)</button>
+          <button class="btn btn-outline" id="docCompleteBtn" type="button" data-i18n="doneBtn">সম্পন্ন (Complete)</button>
           <button class="btn btn-outline" id="docUndoBtn" type="button" disabled data-i18n="undoBtn">Undo</button>
           <button class="btn btn-outline" id="docBellBtn" type="button" data-i18n="bellBtn">🔔 Bell</button>
           <button class="btn btn-prayer" id="docPrayerBtn" type="button" data-i18n="prayerBtn">Prayer Time</button>
@@ -887,14 +943,26 @@
       <div id="adminPanel" class="panel-card hidden">
         <div class="panel-head">
           <h2 class="panel-title" style="color:var(--danger);" data-i18n="adminPanelTitle">Admin Panel</h2>
-          <span class="badge" id="adminServerStateBadge">--</span>
         </div>
 
         <div id="adminMsg" class="msg-box"></div>
 
-        <div style="margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--border);">
-          <div style="font-weight:700;margin-bottom:8px;" data-i18n="serverControlHead">সার্ভার চালু / বন্ধ নিয়ন্ত্রণ</div>
-          <button class="btn btn-primary" id="adminToggleServerBtn" type="button" data-i18n="toggleServerBtn">সার্ভার চালু / বন্ধ করুন</button>
+        <div class="admin-toggle-grid">
+          <div class="admin-toggle-box">
+            <div class="admin-toggle-head">
+              <span data-i18n="serverControlHead">সার্ভার চালু / বন্ধ</span>
+              <span class="badge" id="adminServerStateBadge">--</span>
+            </div>
+            <button class="btn btn-primary btn-sm" id="adminToggleServerBtn" type="button" data-i18n="toggleServerBtn">Server ON / OFF</button>
+          </div>
+
+          <div class="admin-toggle-box">
+            <div class="admin-toggle-head">
+              <span data-i18n="serialControlHead">সিরিয়াল বুকিং</span>
+              <span class="badge" id="adminSerialStateBadge">--</span>
+            </div>
+            <button class="btn btn-outline btn-sm" id="adminToggleSerialBtn" type="button" data-i18n="toggleSerialBtn">Serial ON / OFF</button>
+          </div>
         </div>
 
         <div style="margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--border);">
@@ -1124,8 +1192,8 @@
         offlineBanner: "কোনো ইন্টারনেট সংযোগ নেই! অনুগ্রহ করে ইন্টারনেট চালু করুন।",
         brandName: "মাস্টার ফার্মেসী",
         logout: "লগআউট",
-        serverOn: "ON",
-        serverOff: "OFF",
+        stateOn: "ON",
+        stateOff: "OFF",
         serverUpdatingTitle: "Website is updating, we will be back soon",
         serverUpdatingSub: "ওয়েবসাইট আপডেট করা হচ্ছে, আমরা শীঘ্রই ফিরে আসছি।",
         prayerBreakTitle: "Praying break, please wait",
@@ -1174,11 +1242,15 @@
         insideNowLbl: "ভেতরে আছেন (Inside Now)",
         nextUpLbl: "পরবর্তী সিরিয়াল (Next)",
         callNextBtn: "পরবর্তী রোগী ডাকুন",
+        docNextBtn: "পরবর্তী রোগী (Next)",
+        doneBtn: "সম্পন্ন (Complete)",
         undoBtn: "Undo",
         bellBtn: "🔔 Bell",
         prayerBtn: "Prayer Time",
-        serverControlHead: "সার্ভার চালু / বন্ধ নিয়ন্ত্রণ",
-        toggleServerBtn: "সার্ভার চালু / বন্ধ করুন",
+        serverControlHead: "সার্ভার চালু / বন্ধ",
+        toggleServerBtn: "Server ON / OFF",
+        serialControlHead: "সিরিয়াল বুকিং",
+        toggleSerialBtn: "Serial ON / OFF",
         chimeDurLbl: "রিং সাউন্ড সময় (১, ২ বা ৩ সেকেন্ড)",
         sec1: "1 Second (১ সেকেন্ড)",
         sec2: "2 Seconds (২ সেকেন্ড)",
@@ -1186,7 +1258,6 @@
         saveChimeBtn: "সেভ",
         noticeInputLbl: "নোটিশ আপডেট করুন",
         saveNoticeBtn: "নোটিশ সেভ করুন",
-        doneBtn: "সম্পন্ন করুন (Complete)",
         delAllTitle: "সার্ভার ডাটা ডিলিট",
         delAllSub: "সব বুকিং, কাউন্টার, লক ও নোটিশ মুছে যাবে",
         delAllBtn: "ডাটা ডিলিট",
@@ -1214,8 +1285,8 @@
         offlineBanner: "No internet connection! Please check your network.",
         brandName: "Master Pharmacy",
         logout: "Logout",
-        serverOn: "ON",
-        serverOff: "OFF",
+        stateOn: "ON",
+        stateOff: "OFF",
         serverUpdatingTitle: "Website is updating, we will be back soon",
         serverUpdatingSub: "Please check back in a few moments.",
         prayerBreakTitle: "Praying break, please wait",
@@ -1264,11 +1335,15 @@
         insideNowLbl: "Inside Now",
         nextUpLbl: "Next Up",
         callNextBtn: "Call Next Patient",
+        docNextBtn: "Next Patient",
+        doneBtn: "Complete",
         undoBtn: "Undo",
         bellBtn: "🔔 Bell",
         prayerBtn: "Prayer Time",
-        serverControlHead: "Server ON / OFF Control",
-        toggleServerBtn: "Toggle Server ON / OFF",
+        serverControlHead: "Server Status",
+        toggleServerBtn: "Server ON / OFF",
+        serialControlHead: "Serial Booking",
+        toggleSerialBtn: "Serial ON / OFF",
         chimeDurLbl: "Ring Sound Duration (1, 2, or 3 Seconds)",
         sec1: "1 Second",
         sec2: "2 Seconds",
@@ -1276,7 +1351,6 @@
         saveChimeBtn: "Save",
         noticeInputLbl: "Update Live Notice",
         saveNoticeBtn: "Save Notice",
-        doneBtn: "Complete",
         delAllTitle: "Delete Server Data",
         delAllSub: "Deletes all bookings, counters, locks, and notices",
         delAllBtn: "Delete Data",
@@ -1307,6 +1381,7 @@
     let liveInfo = {
       currentSerial: 0,
       prioritySerial: 0,
+      upcomingNext: [],
       notice: "",
       bookingOpen: true,
       serverOpen: true,
@@ -1314,9 +1389,11 @@
       waitingCount: 0,
       bellSeq: 0,
       chimeSeconds: 3,
-      prevCallingId: "",
-      prevSerial: 0,
-      prevPrioritySerial: 0
+      undoType: "",
+      undoPrevId: "",
+      undoNewId: "",
+      undoPrevSerial: 0,
+      undoPrevPriority: 0
     };
     let lastKnownBellSeq = null;
     let bellHideTimer = null;
@@ -1367,31 +1444,32 @@
     async function playRingSound(durationSec = 3) {
       const clampedSec = Math.min(3, Math.max(1, Number(durationSec) || 3));
       const ctx = await initAndResumeAudio();
-      if (!ctx) return;
+      if (!ctx || ctx.state !== "running") return;
 
       try {
-        const now = ctx.currentTime;
-        const cycles = clampedSec === 1 ? 2 : clampedSec === 2 ? 4 : 6;
-        const step = clampedSec / cycles;
+        const startAt = ctx.currentTime + 0.02;
+        const cycles = clampedSec === 1 ? 1 : clampedSec === 2 ? 2 : 3;
+        const cycleLen = clampedSec / cycles;
 
-        for (let i = 0; i < cycles; i++) {
-          const t0 = now + i * step;
-          const dur = Math.max(0.08, step * 0.72);
-          const f1 = i % 2 === 0 ? 1046.5 : 783.99;
-          const f2 = i % 2 === 0 ? 1318.51 : 1046.5;
-
-          [f1, f2].forEach((freq, idx) => {
+        for (let c = 0; c < cycles; c++) {
+          const base = startAt + c * cycleLen;
+          const tones = [
+            { freq: 987.77, offset: 0, dur: Math.min(0.28, cycleLen * 0.42) },
+            { freq: 1318.51, offset: Math.min(0.22, cycleLen * 0.36), dur: Math.min(0.45, cycleLen * 0.56) }
+          ];
+          tones.forEach((n) => {
+            const t0 = base + n.offset;
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
-            osc.type = idx === 0 ? "triangle" : "sine";
-            osc.frequency.setValueAtTime(freq, t0);
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(n.freq, t0);
             gain.gain.setValueAtTime(0.0001, t0);
-            gain.gain.exponentialRampToValueAtTime(0.24, t0 + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+            gain.gain.exponentialRampToValueAtTime(0.24, t0 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + n.dur);
             osc.connect(gain);
             gain.connect(ctx.destination);
             osc.start(t0);
-            osc.stop(t0 + dur + 0.02);
+            osc.stop(t0 + n.dur + 0.03);
           });
         }
       } catch (_) {}
@@ -1414,7 +1492,6 @@
     }
 
     const TODAY = getBdDate();
-    document.getElementById("adminDateInput").value = TODAY;
 
     function updateConnectionUI(online) {
       isConnected = online;
@@ -1528,7 +1605,7 @@
         showPublicMsg(TEXT[lang].noInternetErr, true);
         return;
       }
-      if (liveInfo.bookingOpen === false) {
+      if (liveInfo.bookingOpen === false || liveInfo.serverOpen === false) {
         showPublicMsg(TEXT[lang].bookingClosedErr, true);
         return;
       }
@@ -1601,27 +1678,31 @@
         liveInfo.notice || (lang === "bn" ? "সর্বশেষ নোটিশ এখানে দেখানো হবে।" : "Latest chamber notice appears here.");
 
       const serverOn = liveInfo.serverOpen !== false;
+      const bookingOn = liveInfo.bookingOpen !== false;
       const prayerOn = liveInfo.prayerBreak === true;
 
       document.getElementById("serverOffCard").classList.toggle("hidden", serverOn);
+      document.getElementById("publicNormalView").classList.toggle("hidden", !serverOn);
       document.getElementById("prayerBreakCard").classList.toggle("hidden", !serverOn || !prayerOn);
-      document.getElementById("publicNormalView").classList.toggle("hidden", !serverOn || prayerOn);
 
-      const adminBadge = document.getElementById("adminServerStateBadge");
-      adminBadge.textContent = serverOn ? TEXT[lang].serverOn : TEXT[lang].serverOff;
-      adminBadge.className = `badge ${serverOn ? "b-paid" : "b-absent"}`;
+      const serverBadge = document.getElementById("adminServerStateBadge");
+      serverBadge.textContent = serverOn ? TEXT[lang].stateOn : TEXT[lang].stateOff;
+      serverBadge.className = `badge ${serverOn ? "b-paid" : "b-absent"}`;
+
+      const serialBadge = document.getElementById("adminSerialStateBadge");
+      serialBadge.textContent = bookingOn ? TEXT[lang].stateOn : TEXT[lang].stateOff;
+      serialBadge.className = `badge ${bookingOn ? "b-paid" : "b-absent"}`;
 
       const prayerBtn = document.getElementById("docPrayerBtn");
       if (prayerBtn) {
         prayerBtn.classList.toggle("active", prayerOn);
       }
 
-      const bookingOn = liveInfo.bookingOpen !== false;
       const openBookBtn = document.getElementById("openBookBtn");
       const bookBtnIcon = document.getElementById("bookBtnIcon");
       const bookBtnLabel = document.getElementById("bookBtnLabel");
 
-      if (bookingOn) {
+      if (bookingOn && serverOn) {
         openBookBtn.disabled = false;
         openBookBtn.className = "btn btn-primary";
         bookBtnIcon.innerHTML = "";
@@ -1634,7 +1715,7 @@
         document.getElementById("bookModal").classList.add("hidden");
       }
 
-      document.getElementById("submitBookBtn").disabled = !bookingOn;
+      document.getElementById("submitBookBtn").disabled = !(bookingOn && serverOn);
     }
 
     onValue(ref(db, "chamber2/live"), (snap) => {
@@ -1659,14 +1740,16 @@
         waitingCount: v.waitingCount || 0,
         bellSeq: incomingSeq,
         chimeSeconds: sec,
-        prevCallingId: v.prevCallingId || "",
-        prevSerial: v.prevSerial || 0,
-        prevPrioritySerial: v.prevPrioritySerial || 0
+        undoType: v.undoType || "",
+        undoPrevId: v.undoPrevId || "",
+        undoNewId: v.undoNewId || "",
+        undoPrevSerial: v.undoPrevSerial || 0,
+        undoPrevPriority: v.undoPrevPriority || 0
       };
 
       const undoBtn = document.getElementById("docUndoBtn");
       if (undoBtn) {
-        undoBtn.disabled = !(liveInfo.prevCallingId || liveInfo.prevSerial > 0);
+        undoBtn.disabled = !liveInfo.undoType;
       }
 
       renderPublicLive();
@@ -1848,7 +1931,7 @@
         errBox.textContent = formatErrorText(err);
         errBox.classList.add("show");
       } finally {
-        btn.disabled = liveInfo.bookingOpen === false;
+        btn.disabled = !(liveInfo.bookingOpen !== false && liveInfo.serverOpen !== false);
       }
     });
 
@@ -1899,7 +1982,7 @@
       try {
         const canvas = await html2canvas(area, {
           backgroundColor: "#ffffff",
-          scale: 2,
+          scale: 3,
           useCORS: true
         });
         const a = document.createElement("a");
@@ -1989,11 +2072,11 @@
       const nextThree = queue.slice(0, 3).map((x) => x.serial);
       await update(ref(db, "chamber2/live"), {
         waitingCount: queue.length,
-        upcomingNext: nextThree
+        upcomingNext: nextThree.length > 0 ? nextThree : null
       });
     }
 
-    async function callSpecificPatient(targetId, triggerSound = true) {
+    async function callSpecificPatient(targetId) {
       await initAndResumeAudio();
       const all = listSorted();
       const item = bookingsMap[targetId];
@@ -2012,51 +2095,16 @@
         payment: "paid"
       });
       await update(ref(db, "chamber2/live"), {
-        prevCallingId: currentCalling ? currentCalling.id : "",
-        prevSerial: currentCalling ? currentCalling.serial : (liveInfo.currentSerial || 0),
-        prevPrioritySerial: currentCalling && currentCalling.isNewborn ? currentCalling.serial : 0,
+        undoType: "next",
+        undoPrevId: currentCalling ? currentCalling.id : "",
+        undoNewId: targetId,
+        undoPrevSerial: currentCalling ? currentCalling.serial : (liveInfo.currentSerial || 0),
+        undoPrevPriority: currentCalling && currentCalling.isNewborn ? currentCalling.serial : 0,
         currentSerial: item.serial,
         prioritySerial: item.isNewborn ? item.serial : 0
       });
       await syncQueueBoard();
-      if (triggerSound) {
-        await emitRingAll();
-      }
-    }
-
-    async function doctorUndoAction() {
-      await initAndResumeAudio();
-      const all = listSorted();
-      const currentCalling = all.find((x) => x.status === "calling");
-      const targetId = liveInfo.prevCallingId;
-
-      if (currentCalling) {
-        await update(ref(db, `chamber2/bookings/${TODAY}/${currentCalling.id}`), { status: "waiting" });
-      }
-
-      if (targetId && bookingsMap[targetId]) {
-        const prevItem = bookingsMap[targetId];
-        await update(ref(db, `chamber2/bookings/${TODAY}/${targetId}`), {
-          status: "calling",
-          payment: "paid"
-        });
-        await update(ref(db, "chamber2/live"), {
-          prevCallingId: "",
-          prevSerial: 0,
-          prevPrioritySerial: 0,
-          currentSerial: prevItem.serial,
-          prioritySerial: prevItem.isNewborn ? prevItem.serial : 0
-        });
-      } else {
-        await update(ref(db, "chamber2/live"), {
-          prevCallingId: "",
-          prevSerial: 0,
-          prevPrioritySerial: 0,
-          currentSerial: liveInfo.prevSerial || 0,
-          prioritySerial: liveInfo.prevPrioritySerial || 0
-        });
-      }
-      await syncQueueBoard();
+      await emitRingAll();
     }
 
     async function completeInsidePatient() {
@@ -2069,13 +2117,52 @@
       }
 
       await update(ref(db, "chamber2/live"), {
-        prevCallingId: inside ? inside.id : (liveInfo.prevCallingId || ""),
-        prevSerial: inside ? inside.serial : (liveInfo.currentSerial || 0),
-        prevPrioritySerial: inside && inside.isNewborn ? inside.serial : 0,
+        undoType: inside ? "complete" : "",
+        undoPrevId: inside ? inside.id : "",
+        undoNewId: "",
+        undoPrevSerial: inside ? inside.serial : (liveInfo.currentSerial || 0),
+        undoPrevPriority: inside && inside.isNewborn ? inside.serial : 0,
         prioritySerial: 0
       });
       await syncQueueBoard();
       await emitRingAll();
+    }
+
+    async function doctorUndoAction() {
+      await initAndResumeAudio();
+      if (!liveInfo.undoType) return;
+
+      if (liveInfo.undoNewId && bookingsMap[liveInfo.undoNewId]) {
+        await update(ref(db, `chamber2/bookings/${TODAY}/${liveInfo.undoNewId}`), { status: "waiting" });
+      }
+
+      if (liveInfo.undoPrevId && bookingsMap[liveInfo.undoPrevId]) {
+        const prevItem = bookingsMap[liveInfo.undoPrevId];
+        await update(ref(db, `chamber2/bookings/${TODAY}/${liveInfo.undoPrevId}`), {
+          status: "calling",
+          payment: "paid"
+        });
+        await update(ref(db, "chamber2/live"), {
+          undoType: "",
+          undoPrevId: "",
+          undoNewId: "",
+          undoPrevSerial: 0,
+          undoPrevPriority: 0,
+          currentSerial: prevItem.serial,
+          prioritySerial: prevItem.isNewborn ? prevItem.serial : 0
+        });
+      } else {
+        await update(ref(db, "chamber2/live"), {
+          undoType: "",
+          undoPrevId: "",
+          undoNewId: "",
+          undoPrevSerial: 0,
+          undoPrevPriority: 0,
+          currentSerial: liveInfo.undoPrevSerial || 0,
+          prioritySerial: liveInfo.undoPrevPriority || 0
+        });
+      }
+      await syncQueueBoard();
     }
 
     function renderOverviewModal() {
@@ -2136,9 +2223,9 @@
       const fullOrdered = [
         ...(inside ? [inside] : []),
         ...queue,
-        ...all.filter((x) => x.status === "done" && (!inside || x.id !== inside.id)),
         ...all.filter((x) => x.status === "absent"),
-        ...all.filter((x) => x.payment !== "paid" && x.status === "waiting")
+        ...all.filter((x) => x.payment !== "paid" && x.status === "waiting"),
+        ...all.filter((x) => x.status === "done" && (!inside || x.id !== inside.id))
       ];
 
       if (uid === ROLES.CASHIER) {
@@ -2182,12 +2269,15 @@
               ${statusBadgeHtml(item)}
             </div>
             <div class="row-btns">
-              ${item.status !== "calling" && item.status !== "done"
+              ${item.payment === "paid" && item.status === "waiting"
                 ? `<button class="btn btn-primary btn-sm" data-op="call" data-id="${item.id}">${lang === "bn" ? "ডাকুন" : "Call"}</button>`
                 : ""}
-              ${item.status !== "absent"
+              ${item.status !== "done" && item.status !== "absent"
                 ? `<button class="btn btn-danger-outline btn-sm" data-op="absent" data-id="${item.id}">${lang === "bn" ? "অনুপস্থিত" : "Absent"}</button>`
-                : `<button class="btn btn-outline btn-sm" data-op="requeue" data-id="${item.id}">${lang === "bn" ? "ফিরে এসেছেন" : "Present"}</button>`}
+                : ""}
+              ${item.status === "absent"
+                ? `<button class="btn btn-outline btn-sm" data-op="requeue" data-id="${item.id}">${lang === "bn" ? "ফিরে এসেছেন" : "Present"}</button>`
+                : ""}
             </div>
           </div>
         `).join("");
@@ -2356,12 +2446,12 @@
           if (cleanups.length > 0) await Promise.all(cleanups);
           await syncQueueBoard();
         } else if (op === "call") {
-          await callSpecificPatient(id, true);
+          await callSpecificPatient(id);
         } else if (op === "absent") {
           await update(ref(db, `chamber2/bookings/${TODAY}/${id}`), { status: "absent" });
           await syncQueueBoard();
         } else if (op === "requeue") {
-          await update(ref(db, `chamber2/bookings/${TODAY}/${id}`), { status: "waiting", payment: "paid" });
+          await update(ref(db, `chamber2/bookings/${TODAY}/${id}`), { status: "waiting" });
           await syncQueueBoard();
         }
       } catch (err) {
@@ -2378,7 +2468,29 @@
       const queue = priorityQueue(listSorted());
       if (queue.length === 0) return;
       try {
-        await callSpecificPatient(queue[0].id, true);
+        await callSpecificPatient(queue[0].id);
+      } catch (err) {
+        alert(formatErrorText(err));
+      }
+    });
+
+    document.getElementById("docNextPatientBtn").addEventListener("click", async () => {
+      initAndResumeAudio();
+      if (!navigator.onLine) {
+        alert(TEXT[lang].noInternetErr);
+        return;
+      }
+      const queue = priorityQueue(listSorted());
+      if (queue.length === 0) {
+        try {
+          await completeInsidePatient();
+        } catch (err) {
+          alert(formatErrorText(err));
+        }
+        return;
+      }
+      try {
+        await callSpecificPatient(queue[0].id);
       } catch (err) {
         alert(formatErrorText(err));
       }
@@ -2447,13 +2559,23 @@
       initAndResumeAudio();
       try {
         const nextServerState = !(liveInfo.serverOpen !== false);
-        await update(ref(db, "chamber2/live"), {
-          serverOpen: nextServerState,
-          bookingOpen: nextServerState
-        });
+        await update(ref(db, "chamber2/live"), { serverOpen: nextServerState });
         showAdminMsg(nextServerState
           ? (lang === "bn" ? "সার্ভার চালু (ON) করা হয়েছে।" : "Server is now ON.")
           : (lang === "bn" ? "সার্ভার বন্ধ (OFF) করা হয়েছে।" : "Server is now OFF."));
+      } catch (err) {
+        showAdminMsg(formatErrorText(err), true);
+      }
+    });
+
+    document.getElementById("adminToggleSerialBtn").addEventListener("click", async () => {
+      initAndResumeAudio();
+      try {
+        const nextBookingState = !(liveInfo.bookingOpen !== false);
+        await update(ref(db, "chamber2/live"), { bookingOpen: nextBookingState });
+        showAdminMsg(nextBookingState
+          ? (lang === "bn" ? "সিরিয়াল বুকিং চালু (ON) করা হয়েছে।" : "Serial booking is now ON.")
+          : (lang === "bn" ? "সিরিয়াল বুকিং বন্ধ (Locked) করা হয়েছে।" : "Serial booking is now OFF (Locked)."));
       } catch (err) {
         showAdminMsg(formatErrorText(err), true);
       }
@@ -2494,14 +2616,18 @@
         await set(ref(db, "chamber2/live"), {
           currentSerial: 0,
           prioritySerial: 0,
-          upcomingNext: [],
           waitingCount: 0,
           bookingOpen: true,
           serverOpen: true,
           prayerBreak: false,
           notice: "",
           bellSeq: 0,
-          chimeSeconds: 3
+          chimeSeconds: 3,
+          undoType: "",
+          undoPrevId: "",
+          undoNewId: "",
+          undoPrevSerial: 0,
+          undoPrevPriority: 0
         });
         unlockDeviceBookingUI();
         showAdminMsg(lang === "bn" ? "সার্ভার ডাটা মুছে ফেলা হয়েছে।" : "Server data deleted.");
